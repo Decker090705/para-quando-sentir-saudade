@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Um pedacinho de casa, estrada e risadas que ficam com você." />
+  <meta name="theme-color" content="#f6f1e7" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f1e7'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='38' font-family='Georgia'%3E♥%3C/text%3E%3C/svg%3E" />
+  <title>Para quando sentir saudade...</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --card: #fffdf9;
+      --ink: #24211e;
+      --muted: #6c645b;
+      --gold: #b89658;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 32px 18px 64px;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid rgba(184, 150, 88, 0.35);
+      border-radius: 20px;
+      padding: 36px 24px;
+      box-shadow: 0 14px 40px rgba(36, 33, 30, 0.08);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-weight: normal;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+    .music-card {
+      text-align: center;
+      background: #f9f5ec;
+      border: 1px solid rgba(184, 150, 88, 0.3);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 30px;
+    }
+    .music-label {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .music-title {
+      font-size: 1.08rem;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+    .music-card audio {
+      max-width: 100%;
+    }
+    .spotify-player {
+      display: block;
+      width: min(100%, 640px);
+      height: 152px;
+      margin: 12px auto 0;
+      border: 0;
+      border-radius: 12px;
+    }
+    .music-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+    .music-links a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(184, 150, 88, 0.5);
+      padding-bottom: 2px;
+    }
+    .music-links a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(184, 150, 88, 0.25);
+    }
+    .photo-1 { object-position: 50% 42%; }
+    .photo-2 { object-position: 46% 48%; }
+    .gallery img.photo-3,
+    .gallery img.photo-5 {
+      height: auto;
+      object-fit: contain;
+      object-position: center;
+      background: #f4efe5;
+    }
+    .photo-4 { object-position: 50% 54%; }
+    .gallery img.is-ready {
+      animation: reveal 700ms ease both;
+    }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .message {
+      border-top: 1px solid rgba(184, 150, 88, 0.35);
+      padding-top: 26px;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+    @media (max-width: 480px) {
+      body { padding: 18px 12px 40px; }
+      .wrap { padding: 28px 18px; }
+      .gallery img { height: 230px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Para quando sentir saudade...</h1>
+    <p class="subtitle">Um pedacinho de casa, estrada e risadas que ficam com você.</p>
+
+    <div class="music-card">
+      <div class="music-label">Trilha sonora</div>
+      <iframe
+        class="spotify-player"
+        id="spotify-player"
+        src="https://open.spotify.com/embed/track/587Lf3LyhC8smoFnNIQtn3?utm_source=generator&autoplay=1"
+        title="Reprodutor da música no Spotify"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+      <div class="music-links">
+        <a href="https://open.spotify.com/track/587Lf3LyhC8smoFnNIQtn3?si=a2lq-se8ReWVHBc_3ccDsg&utm_source=copy-link" target="_blank" rel="noopener noreferrer">Abrir no Spotify</a>
+      </div>
+    </div>
+
+    <section class="gallery" aria-label="Álbum de memórias">
+      <img class="photo-1" src="foto1.jpeg" alt="Momento à mesa em família e amigos" loading="eager" decoding="async" />
+      <img class="photo-2" src="foto2.jpeg" alt="Foto no elevador durante viagem" loading="eager" decoding="async" />
+      <img class="photo-3" src="foto3.jpeg" alt="Noite especial com luzes e música" loading="eager" decoding="async" />
+      <img class="photo-4" src="foto4.jpeg" alt="Viagem de carro juntos" loading="eager" decoding="async" />
+      <img class="photo-5" src="foto5.jpeg" alt="Encontro ao ar livre" loading="eager" decoding="async" />
+    </section>
+
+    <section class="message">
+      <p>
+        Mesmo que a distância mude a rotina, nada apaga o que a gente viveu.
+        Que este chaveiro seja o lembrete de que, onde quer que você vá, sempre
+        vai existir um pedaço de casa e de amizade te esperando.
+      </p>
+    </section>
+  </main>
+  <script>
+    const spotifyPlayer = document.getElementById("spotify-player");
+
+    document.querySelectorAll(".gallery img").forEach((image) => {
+      image.addEventListener("load", () => image.classList.add("is-ready"), { once: true });
+      if (image.complete) image.classList.add("is-ready");
+    });
+
+    document.addEventListener("pointerdown", () => {
+      spotifyPlayer.src =
+        "https://open.spotify.com/embed/track/587Lf3LyhC8smoFnNIQtn3?utm_source=generator&autoplay=1";
+    }, { once: true });
+  </script>
+</body>
+</html>
